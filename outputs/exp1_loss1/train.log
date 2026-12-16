@@ -1,0 +1,41 @@
+使用设备: cuda (NVIDIA A10)
+实验输出: outputs/exp1_loss1 | 参数量: 1.47 M | 损失: loss1 | 纯音增强: False
+训练集: 1552 条语音 x 400 房间 | 验证集: 388 条语音 x 50 房间
+--------------------------------------------------------------------------------------------------
+Epoch 01/35 (10.9s) | TrLoss  +4.36 | ValLoss  +2.55 | Fb SDR -2.14 -> +2.07 dB | Clean RMS比 0.80 | All RMS比 0.71 *
+Epoch 02/35 (10.6s) | TrLoss  +2.45 | ValLoss  +2.73 | Fb SDR -2.14 -> +1.17 dB | Clean RMS比 0.94 | All RMS比 1.16
+Epoch 03/35 (10.6s) | TrLoss  +1.82 | ValLoss  +1.01 | Fb SDR -2.14 -> +2.09 dB | Clean RMS比 0.98 | All RMS比 0.97 *
+Epoch 04/35 (10.6s) | TrLoss  +1.48 | ValLoss  +0.59 | Fb SDR -2.14 -> +2.24 dB | Clean RMS比 0.96 | All RMS比 0.89 *
+Epoch 05/35 (10.5s) | TrLoss  +0.68 | ValLoss  -0.23 | Fb SDR -2.14 -> +2.65 dB | Clean RMS比 0.97 | All RMS比 0.85 *
+Epoch 06/35 (10.7s) | TrLoss  +0.61 | ValLoss  -0.20 | Fb SDR -2.14 -> +2.92 dB | Clean RMS比 0.97 | All RMS比 0.83 *
+Epoch 07/35 (10.8s) | TrLoss  -0.08 | ValLoss  -0.57 | Fb SDR -2.14 -> +3.13 dB | Clean RMS比 0.95 | All RMS比 0.79 *
+Epoch 08/35 (10.5s) | TrLoss  -0.40 | ValLoss  -0.91 | Fb SDR -2.14 -> +3.18 dB | Clean RMS比 0.98 | All RMS比 0.86 *
+Epoch 09/35 (10.6s) | TrLoss  -0.70 | ValLoss  -1.44 | Fb SDR -2.14 -> +3.32 dB | Clean RMS比 0.98 | All RMS比 0.77 *
+Epoch 10/35 (10.5s) | TrLoss  -1.55 | ValLoss  -1.37 | Fb SDR -2.14 -> +3.48 dB | Clean RMS比 0.95 | All RMS比 0.77 *
+Epoch 11/35 (10.5s) | TrLoss  -1.42 | ValLoss  -1.55 | Fb SDR -2.14 -> +3.59 dB | Clean RMS比 0.95 | All RMS比 0.83 *
+Epoch 12/35 (10.5s) | TrLoss  -1.50 | ValLoss  -1.98 | Fb SDR -2.14 -> +3.78 dB | Clean RMS比 0.96 | All RMS比 0.79 *
+Epoch 13/35 (10.5s) | TrLoss  -1.81 | ValLoss  -2.07 | Fb SDR -2.14 -> +3.70 dB | Clean RMS比 0.98 | All RMS比 0.89
+Epoch 14/35 (10.5s) | TrLoss  -1.98 | ValLoss  -2.22 | Fb SDR -2.14 -> +3.76 dB | Clean RMS比 0.98 | All RMS比 0.89
+Epoch 15/35 (10.6s) | TrLoss  -2.59 | ValLoss  -2.61 | Fb SDR -2.14 -> +3.97 dB | Clean RMS比 0.98 | All RMS比 0.83 *
+Epoch 16/35 (10.5s) | TrLoss  -2.20 | ValLoss  -2.67 | Fb SDR -2.14 -> +4.03 dB | Clean RMS比 0.98 | All RMS比 0.86 *
+Epoch 17/35 (10.5s) | TrLoss  -2.71 | ValLoss  -2.73 | Fb SDR -2.14 -> +4.26 dB | Clean RMS比 0.98 | All RMS比 0.77 *
+Epoch 18/35 (10.5s) | TrLoss  -3.05 | ValLoss  -2.89 | Fb SDR -2.14 -> +4.16 dB | Clean RMS比 0.98 | All RMS比 0.78
+Epoch 19/35 (10.4s) | TrLoss  -3.11 | ValLoss  -3.17 | Fb SDR -2.14 -> +4.28 dB | Clean RMS比 0.98 | All RMS比 0.83 *
+Epoch 20/35 (10.8s) | TrLoss  -3.07 | ValLoss  -3.23 | Fb SDR -2.14 -> +4.36 dB | Clean RMS比 0.99 | All RMS比 0.82 *
+Epoch 21/35 (10.6s) | TrLoss  -3.21 | ValLoss  -3.35 | Fb SDR -2.14 -> +4.39 dB | Clean RMS比 0.99 | All RMS比 0.87 *
+Epoch 22/35 (10.6s) | TrLoss  -3.42 | ValLoss  -3.43 | Fb SDR -2.14 -> +4.61 dB | Clean RMS比 0.97 | All RMS比 0.79 *
+Epoch 23/35 (10.6s) | TrLoss  -3.66 | ValLoss  -3.57 | Fb SDR -2.14 -> +4.53 dB | Clean RMS比 0.99 | All RMS比 0.84
+Epoch 24/35 (10.9s) | TrLoss  -3.50 | ValLoss  -3.63 | Fb SDR -2.14 -> +4.63 dB | Clean RMS比 0.98 | All RMS比 0.79 *
+Epoch 25/35 (10.5s) | TrLoss  -3.78 | ValLoss  -3.79 | Fb SDR -2.14 -> +4.60 dB | Clean RMS比 0.99 | All RMS比 0.85
+Epoch 26/35 (10.6s) | TrLoss  -3.48 | ValLoss  -3.87 | Fb SDR -2.14 -> +4.66 dB | Clean RMS比 0.99 | All RMS比 0.81 *
+Epoch 27/35 (10.5s) | TrLoss  -3.61 | ValLoss  -3.91 | Fb SDR -2.14 -> +4.74 dB | Clean RMS比 0.98 | All RMS比 0.82 *
+Epoch 28/35 (10.5s) | TrLoss  -3.69 | ValLoss  -3.90 | Fb SDR -2.14 -> +4.75 dB | Clean RMS比 0.98 | All RMS比 0.82 *
+Epoch 29/35 (10.5s) | TrLoss  -3.82 | ValLoss  -3.99 | Fb SDR -2.14 -> +4.79 dB | Clean RMS比 0.99 | All RMS比 0.81 *
+Epoch 30/35 (10.6s) | TrLoss  -4.25 | ValLoss  -3.94 | Fb SDR -2.14 -> +4.68 dB | Clean RMS比 0.99 | All RMS比 0.86
+Epoch 31/35 (10.4s) | TrLoss  -4.21 | ValLoss  -4.05 | Fb SDR -2.14 -> +4.78 dB | Clean RMS比 0.99 | All RMS比 0.83
+Epoch 32/35 (10.8s) | TrLoss  -4.01 | ValLoss  -4.08 | Fb SDR -2.14 -> +4.82 dB | Clean RMS比 0.98 | All RMS比 0.83 *
+Epoch 33/35 (10.6s) | TrLoss  -3.61 | ValLoss  -4.08 | Fb SDR -2.14 -> +4.81 dB | Clean RMS比 0.99 | All RMS比 0.83
+Epoch 34/35 (10.3s) | TrLoss  -4.17 | ValLoss  -4.10 | Fb SDR -2.14 -> +4.81 dB | Clean RMS比 0.99 | All RMS比 0.82
+Epoch 35/35 (10.5s) | TrLoss  -3.92 | ValLoss  -4.11 | Fb SDR -2.14 -> +4.83 dB | Clean RMS比 0.99 | All RMS比 0.82 *
+--------------------------------------------------------------------------------------------------
+训练完成！最优验证 Fb SDR: +4.83 dB | 权重: /mnt/workspace/Project1215/outputs/exp1_loss1/best_model.pt

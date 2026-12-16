@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+*.tar.gz
+*.zip
+data/raw/
+data/full_rirs/
+data/mini_rirs/
+data/mini_speech/
+outputs/final_closed_loop/eval.log
