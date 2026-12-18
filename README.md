@@ -119,3 +119,23 @@ AHS/
     ├── exp3_howl_aug/            # Exp3 训练日志、曲线与最优权重
     ├── final_closed_loop/        # 正式闭环评估 JSON/CSV、图表与试听音频
     └── final_stress_test/        # 极限压力测试 JSON/CSV、图表与试听音频
+
+
+## 快速复现（Reproducing the Main Results）
+
+### 1. 环境安装与数据准备
+
+```bash
+git clone [https://github.com/yiningchen0317/AHS.git](https://github.com/yiningchen0317/AHS.git)
+cd AHS
+pip install -r requirements.txt
+
+# 训练三组消融模型（单卡 NVIDIA A10 共约 18 分钟）
+python train.py --loss-type loss1 --out-dir outputs/exp1_loss1 --epochs 35 --batch-size 32 --train-samples 3200
+python train.py --loss-type loss2 --out-dir outputs/exp2_loss2 --epochs 35 --batch-size 32 --train-samples 3200
+python train.py --loss-type loss2 --aug-howling --out-dir outputs/exp3_howl_aug --epochs 35 --batch-size 32 --train-samples 3200
+
+# 仅运行闭环评估（仓库 outputs/ 中已附带训练好的最优权重，可直接跳过训练复现结果）
+python eval_final_ablation.py --num-trials 40
+python eval_stress_limit.py --num-trials 20
+
