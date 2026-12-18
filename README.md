@@ -9,9 +9,9 @@
 ## 主要结果
 
 - **闭环仿真器物理校验**：构建 `Closed-Loop Acoustic Feedback Simulator`（闭环声学反馈仿真器），依据巴克豪森准则标定每组房间的理论最大稳定增益（MSG）与起振频率（理论预测 `0 dB / 4071.1 Hz`，逐块闭环实测 `0 dB / 4071.3 Hz`，误差仅 `0.2 Hz`）。
-- **排除降音量影响**：弃用尺度不变的 SI-SDR，升级为尺度敏感软上限 SDR + 相对频谱幅度 L1 误差后，三组正式模型在无反馈纯净语音上的透传 RMS 比均保持在 **`0.983 ~ 0.991`**（仅偏移 `-0.08 ~ -0.15 dB`），透传 SDR > `+34 dB`、STOI > `0.993`。同等静态衰减基线（`Matched Vol-Drop`, `0.983×`）在 `MSG +4 dB` 下已 `100%` 啸叫起啸，而三组神经网络模型均保持 `0.0%` 起啸。
+- **排除降音量影响**：弃用尺度不变的 SI-SDR，升级为尺度敏感软上限 SDR + 相对频谱幅度 L1 误差后，三组正式模型在无反馈纯净语音上的透传 RMS 比均保持在 **`0.983 ~ 0.991`**（仅偏移 `-0.08 ~ -0.15 dB`），透传 SDR > `+34 dB`、STOI > `0.993`。同等静态衰减基线（`Matched Vol-Drop`, `0.983×`）在 `MSG +4 dB` 下已 `100%` 起啸，而三组神经网络模型均保持 `0.0%` 起啸。
 - **相关性损失的闭环效果（Exp1 vs. Exp2）**：`Loss1` 与 `Loss2` 在单轮 Teacher-Forcing 开环验证上几乎打平（`+4.83 dB` vs. `+4.80 dB`），但进入多轮递归真闭环后，`Exp2` 在 `MSG +6 ~ +15 dB` 区间显著降低起啸率，并在 `+8 dB` 下取得最优语音质量（SDR `+5.50 dB`、STOI `0.776`，较直通组提升 `+31.37 dB` SDR 与 `+0.384` STOI）。
-- **物理共振纯音增强提升高增益稳定性（Exp2 vs. Exp3）**：针对标准 Teacher-Forcing 在真闭环下遭遇窄带自激纯音易发生分布外（OOD）失效的根因，提出**房间真实共振峰纯音 + 静音尾段增强（`Howl-Aug`）**。`Exp3` 在最高 MSG +21 dB 的极限压测中均保持 **`0.0%` 起啸率**，高压区尾段能量较 `Exp2` 再压低 `23 ~ 35 dB`，并在 `+21 dB` 下实现语音 SDR 反超。
+- **物理共振纯音增强提升高增益稳定性（Exp2 vs. Exp3）**：针对标准 Teacher-Forcing 在真闭环下遭遇窄带自激纯音易发生分布外（OOD）失效的根因，提出**房间真实共振峰纯音 + 静音尾段增强（`Howl-Aug`）**。`Exp3` 在最高 **MSG +21 dB** 的极限压测中均保持 **`0.0%` 起啸率**，高压区尾段能量较 `Exp2` 再压低 `23 ~ 35 dB`，并在 `+21 dB` 下实现语音 SDR 反超。
 - **实用边界与选型建议**：兼顾零啸叫与语音可懂度（`STOI ≥ 0.68`），系统实用附加稳定增益（ASG）上限约为 **`+10 ~ +12 dB`**；超过 `+15 dB` 后，系统失效模式从“啸叫发散”转化为“扬声器非线性饱和导致的过度抑制与可懂度明显下降”。面向混合会议场景，推荐优先部署 `Exp3 (Howl-Aug)` 并将环路增益控制在 `MSG +10 dB` 以内。
 
 ---
@@ -92,7 +92,7 @@
 
 ![Closed-Loop Case Study @ MSG +4 dB](outputs/final_closed_loop/final_case_study.png)
 
-- **高增益对比与低频盲区分析（MSG +10 / +12 dB）**：上排 Trial #4 (`+10 dB`) 中 `Exp1` (`-18.0 dB`) 与 `Exp2` (`-26.5 dB`) 均在中高频爆发多频啸叫，而 `Exp3` 压低至 `-95.9 dB`；下排 Trial #5 (`+12 dB`) 暴露出 `Exp3` 唯一残余集中在 `< 500 Hz` 极低频段（`-31.5 dB`），原因在于 Howl-Aug 仅在 [300, 7500] Hz 抽取共振峰，未覆盖 < 300 Hz 低频段。
+- **高增益对比与低频盲区分析（MSG +10 / +12 dB）**：上排 Trial #4 (`+10 dB`) 中 `Exp1` (`-18.0 dB`) 与 `Exp2` (`-26.5 dB`) 均在中高频爆发多频啸叫，而 `Exp3` 压低至 `-95.9 dB`；下排 Trial #5 (`+12 dB`) 暴露出 `Exp3` 唯一残余集中在 `< 500 Hz` 极低频段（`-31.5 dB`），原因在于 `Howl-Aug` 仅在 `[300, 7500] Hz` 抽取共振峰，未覆盖 `< 300 Hz` 低频段。
 
 ![Extreme-Gain Stress Case Study](outputs/final_stress_test/stress_failure_case.png)
 
@@ -111,7 +111,7 @@ AHS/
 ├── train.py                      # GPU 训练脚本（分口径验证、防降音量监控与曲线绘制）
 ├── eval_final_ablation.py        # 40 人 x 40 房常规五线闭环消融评估（-6 ~ +8 dB）
 ├── eval_stress_limit.py          # 20 人 x 20 房极限压力测试（+10 ~ +21 dB）
-├── run.sh                        # 端到端一键训练与评估运行脚本
+├── run.sh                        # 一键复现训练与评估脚本
 ├── requirements.txt              # Python 依赖清单
 └── outputs/
     ├── exp1_loss1/               # Exp1 训练日志、曲线与最优权重
@@ -119,7 +119,9 @@ AHS/
     ├── exp3_howl_aug/            # Exp3 训练日志、曲线与最优权重
     ├── final_closed_loop/        # 正式闭环评估 JSON/CSV、图表与试听音频
     └── final_stress_test/        # 极限压力测试 JSON/CSV、图表与试听音频
+```
 
+---
 
 ## 快速复现（Reproducing the Main Results）
 
@@ -129,13 +131,38 @@ AHS/
 git clone [https://github.com/yiningchen0317/AHS.git](https://github.com/yiningchen0317/AHS.git)
 cd AHS
 pip install -r requirements.txt
+```
 
+下载开源语音库 LibriSpeech（`dev-clean` 与 `test-clean`）并解压至 `data/raw/LibriSpeech/`，随后运行脚本生成说话人与房间双隔离划分及 500 个虚拟会议室 RIR：
+
+```bash
+python prepare_full_data.py
+```
+
+### 2. 方式一：一键复现（推荐）
+
+```bash
+bash run.sh
+```
+
+> 说明：`run.sh` 将按顺序自动执行三组消融模型训练与闭环评测（单卡 NVIDIA A10 总耗时约 20–25 分钟）。
+
+### 3. 方式二：分步运行
+
+```bash
 # 训练三组消融模型（单卡 NVIDIA A10 共约 18 分钟）
 python train.py --loss-type loss1 --out-dir outputs/exp1_loss1 --epochs 35 --batch-size 32 --train-samples 3200
 python train.py --loss-type loss2 --out-dir outputs/exp2_loss2 --epochs 35 --batch-size 32 --train-samples 3200
 python train.py --loss-type loss2 --aug-howling --out-dir outputs/exp3_howl_aug --epochs 35 --batch-size 32 --train-samples 3200
 
-# 仅运行闭环评估（仓库 outputs/ 中已附带训练好的最优权重，可直接跳过训练复现结果）
+# 仅运行闭环评估（仓库 outputs/ 中已附带训练好的最优权重，可直接跳过训练复现主实验结果）
 python eval_final_ablation.py --num-trials 40
 python eval_stress_limit.py --num-trials 20
+```
 
+---
+
+## 参考与致谢（Reference & Credits）
+
+- **Reference Paper**：Zhang, Yu & Yu (2023), *Deep Learning for Joint Acoustic Echo and Acoustic Howling Suppression in Hybrid Meetings* (`arXiv:2305.01637`). 本项目沿用其 Teacher-Forcing 训练策略、复数频域深度滤波思想与相关性损失消融主线，剥离 AEC 支路并面向单通道纯 AHS 任务重构为 1.47 M 轻量网络，同时补充了尺度敏感防降音量损失与 `Howl-Aug` 物理共振纯音增强。
+- **Open-Source Data & Libraries**：LibriSpeech (`dev-clean` / `test-clean`), PyTorch, `pyroomacoustics`, `pystoi`, NumPy, SciPy, `soundfile`, Matplotlib.
